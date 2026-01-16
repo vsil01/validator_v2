@@ -1,0 +1,107 @@
+{
+  "PROJECT": "HN_FAZA4",
+  "INPUT_DIR": "G:\\Shared drives\\03.TEMPLEJT_SABLONI\\16. VALIDATOR GIS\\INPUT_SHP",
+  "SCRATCH_GDB": "G:\\Shared drives\\03.TEMPLEJT_SABLONI\\16. VALIDATOR GIS\\OUTPUT\\GDB\\scratch.gdb",
+  "RESULTS_ROOT": "G:\\Shared drives\\03.TEMPLEJT_SABLONI\\16. VALIDATOR GIS\\OUTPUT",
+  "RESULTS_CSV": "G:\\Shared drives\\03.TEMPLEJT_SABLONI\\16. VALIDATOR GIS\\OUTPUT/results.csv",
+  "SECENJE_CEVI": {
+    "LINES_FC": "Merge",
+    "POINT_FCS": [
+      "Fitinzi",
+	  "Ekspanziona_posuda",
+	  "Ispusti",
+	  "Hidranti",
+	  "Meraci_protoka",
+	  "Meraci_pritiska",
+	  "Rezervoari",
+	  "Vazdusni_ventili",
+	  "PRV",
+	  "Izvorista",
+	  "Nepovratni_ventili",
+	  "Potrosaci",
+	  "PPV",
+	  "Pumpe",
+	  "Zatvaraci"
+    ],
+    "EXPECTED_JOIN_COUNT": 2
+  },
+  "SECENJE_TACAKA": {
+    "MERGE_LAYER": "Merge",
+    "LAYERS": [
+      {
+        "NAME": "Fitinzi",
+        "TIP_FIELD": "tip",
+        "TIP_RULES": {
+          "X komad": 1,
+          "Kraj cevi": 1,
+          "Kraj priključka": 1,
+          "T komad": 3,
+          "TT komad": 4
+        }
+      },
+      {
+        "NAME": "Ekspanziona_posuda",
+        "EXPECTED": 1
+      },
+	  {
+		"NAME": "Izvorista",
+		"EXPECTED": 1
+	  },
+	  {
+		"NAME": "Ispusti",
+		"EXPECTED": 1
+	  },
+	  {
+		"NAME": "Vazdusni_ventili",
+		"EXPECTED": 1
+	  },
+	  {
+		"NAME": "Hidranti",
+		"EXPECTED": 1
+	  },
+	  {
+		"NAME": "Meraci_protoka",
+		"EXPECTED": 2
+	  },
+	  {
+		"NAME": "Meraci_pritiska",
+		"EXPECTED": [1, 2]
+	  }
+    ]
+  },
+  "PROMENA_MATERIJALA_PRECNIKA": {
+    "PIPES_FC": "Merge",
+    "FITTINGS_FC": "Fitinzi",
+    "TIP_FIELD": "tip",
+    "MATERIAL_FIELD": "materijal",
+    "DIAMETER_FIELD": "precnik",
+    "REQUIRE_EXACTLY_2_PIPES": true
+  },
+  "ATRIBUTE_CEVI": {
+    "PIPES_FC": "Merge",
+    "REQUIRED_FIELDS": [
+      "materijal",
+      "precnik"
+    ],
+    "WHERE": null
+  },
+  "DUPLICATE_IDS": {
+    "FC": "Merge",
+    "ID_FIELD": "id"
+  },
+  "NEPOVEZANA_MREZA": {
+    "PIPES_FC": "Merge",
+    "WATER_SOURCES_FC": "Rezervoari",
+    "SNAP_TOL": "0.1 Meters"
+  },
+  "NIZVODNO_UZVODNO": {
+  "PUMPE_FC": "Pumpe",
+  "ZATVARACI_FC": "Zatvaraci",
+  "PIPES_FC": "Merge",
+  "NODE_ID_FIELD": "ID",
+  "PIPE_ID_FIELD": "ID",
+  "PIPE_UNID_FROM": "unid_from",
+  "PIPE_UNID_TO": "unid_to",
+  "SNAP_TOL": "0.1 Meters"
+  }
+}
